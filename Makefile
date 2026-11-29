@@ -1,5 +1,7 @@
 .PHONY: build
 
-target ?= main.c
+target ?= main.odin
+out := $(subst ., , $(target))
+
 build:
-	@gcc $(target) -o ./bin/$(target) -Wall -Wextra -Werror
+	@odin build $(target) -file -out:bin/$(word 1, $(out))
